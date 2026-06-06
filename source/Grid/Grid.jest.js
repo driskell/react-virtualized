@@ -615,6 +615,33 @@ describe('Grid', () => {
       expect(scrollTop).toEqual(900);
     });
 
+    describe(':findNearestCell', () => {
+      it('should return cell at current scroll position when called with no args', () => {
+        const grid = render(
+          getMarkup({
+            scrollToColumn: 24,
+            scrollToRow: 49,
+            scrollToAlignment: 'start',
+          }),
+        );
+        // align=start: scrollLeft = 24*50 = 1200, scrollTop = 49*20 = 980
+        const {columnIndex, rowIndex} = grid.findNearestCell();
+        expect(columnIndex).toEqual(24);
+        expect(rowIndex).toEqual(49);
+      });
+
+      it('should return cell at explicit scroll offsets', () => {
+        const grid = render(getMarkup());
+        // scrollLeft=1200 → column 24, scrollTop=980 → row 49
+        const {columnIndex, rowIndex} = grid.findNearestCell({
+          scrollLeft: 1200,
+          scrollTop: 980,
+        });
+        expect(columnIndex).toEqual(24);
+        expect(rowIndex).toEqual(49);
+      });
+    });
+
     it('should support getTotalRowsHeight() public method', () => {
       const grid = render(getMarkup());
       grid.recomputeGridSize();

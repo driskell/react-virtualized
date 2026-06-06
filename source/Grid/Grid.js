@@ -397,6 +397,31 @@ class Grid extends React.PureComponent<Props, State> {
   }
 
   /**
+   * Returns the {columnIndex, rowIndex} of the cell nearest to the specified scroll offsets.
+   * Defaults to the current scroll position if no offsets are provided.
+   * This is the inverse of getOffsetForCell.
+   */
+  findNearestCell({
+    scrollLeft = this.state.scrollLeft,
+    scrollTop = this.state.scrollTop,
+  }: {
+    scrollLeft?: number,
+    scrollTop?: number,
+  } = {}) {
+    const {instanceProps} = this.state;
+    return {
+      columnIndex: instanceProps.columnSizeAndPositionManager.findNearestCell(
+        scrollLeft,
+        this.props.width,
+      ),
+      rowIndex: instanceProps.rowSizeAndPositionManager.findNearestCell(
+        scrollTop,
+        this.props.height,
+      ),
+    };
+  }
+
+  /**
    * Gets estimated total rows' height.
    */
   getTotalRowsHeight() {

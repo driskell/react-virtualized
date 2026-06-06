@@ -79,6 +79,22 @@ describe('WindowScroller', () => {
     expect(component._positionFromLeft).toEqual(left);
   });
 
+  it('should expose _positionFromTop via getPositionFromTop()', () => {
+    const component = render(getMarkup());
+    // Override the mock to return a non-zero top, then refresh
+    Element.prototype.getBoundingClientRect = jest.fn(() => ({
+      top: 200,
+      left: 0,
+    }));
+    document.documentElement.getBoundingClientRect = jest.fn(() => ({
+      top: 0,
+      left: 0,
+    }));
+    component.updatePosition();
+    expect(component.getPositionFromTop()).toEqual(component._positionFromTop);
+    expect(component.getPositionFromTop()).toEqual(200);
+  });
+
   it('should allow passing child element with registerChild of children function param', () => {
     const scrollElement = document.createElement('div');
     scrollElement.scrollTop = 100;

@@ -39,37 +39,78 @@ describe('CellSizeAndPositionManager', () => {
   describe('findNearestCell', () => {
     it('should error if given NaN', () => {
       const {cellSizeAndPositionManager} = getCellSizeAndPositionManager();
-      expect(() => cellSizeAndPositionManager._findNearestCell(NaN)).toThrow();
+      expect(() => cellSizeAndPositionManager.findNearestCell(NaN)).toThrow();
     });
 
     it('should gracefully handle offets outisde of bounds (to account for elastic scrolling)', () => {
       const {cellSizeAndPositionManager} = getCellSizeAndPositionManager();
-      expect(cellSizeAndPositionManager._findNearestCell(-100)).toEqual(0);
-      expect(cellSizeAndPositionManager._findNearestCell(1234567890)).toEqual(
+      expect(cellSizeAndPositionManager.findNearestCell(-100)).toEqual(0);
+      expect(cellSizeAndPositionManager.findNearestCell(1234567890)).toEqual(
         99,
       );
     });
 
     it('should find the first cell', () => {
       const {cellSizeAndPositionManager} = getCellSizeAndPositionManager();
-      expect(cellSizeAndPositionManager._findNearestCell(0)).toEqual(0);
-      expect(cellSizeAndPositionManager._findNearestCell(9)).toEqual(0);
+      expect(cellSizeAndPositionManager.findNearestCell(0)).toEqual(0);
+      expect(cellSizeAndPositionManager.findNearestCell(9)).toEqual(0);
     });
 
     it('should find the last cell', () => {
       const {cellSizeAndPositionManager} = getCellSizeAndPositionManager();
-      expect(cellSizeAndPositionManager._findNearestCell(990)).toEqual(99);
-      expect(cellSizeAndPositionManager._findNearestCell(991)).toEqual(99);
+      expect(cellSizeAndPositionManager.findNearestCell(990)).toEqual(99);
+      expect(cellSizeAndPositionManager.findNearestCell(991)).toEqual(99);
     });
 
     it('should find the a cell that exactly matches a specified offset in the middle', () => {
       const {cellSizeAndPositionManager} = getCellSizeAndPositionManager();
-      expect(cellSizeAndPositionManager._findNearestCell(100)).toEqual(10);
+      expect(cellSizeAndPositionManager.findNearestCell(100)).toEqual(10);
     });
 
     it('should find the cell closest to (but before) the specified offset in the middle', () => {
       const {cellSizeAndPositionManager} = getCellSizeAndPositionManager();
-      expect(cellSizeAndPositionManager._findNearestCell(101)).toEqual(10);
+      expect(cellSizeAndPositionManager.findNearestCell(101)).toEqual(10);
+    });
+
+    it('should match the cell scrolled to by getUpdatedOffsetForIndex with align=start (round-trip)', () => {
+      // cellCount=100, cellSize=10, containerSize=50, targetIndex=10
+      // align=start: scrollOffset = targetIndex * cellSize = 100
+      // findNearestCell(100) should return 10 — the same cell
+      const cellSizeAndPositionManager = new CellSizeAndPositionManager({
+        cellCount: 100,
+        cellSizeGetter: () => 10,
+        estimatedCellSize: 10,
+      });
+      const scrollOffset = cellSizeAndPositionManager.getUpdatedOffsetForIndex({
+        align: 'start',
+        containerSize: 50,
+        currentOffset: 0,
+        targetIndex: 10,
+      });
+      expect(cellSizeAndPositionManager.findNearestCell(scrollOffset)).toEqual(
+        10,
+      );
+    });
+
+    it('should match the cell scrolled to by getUpdatedOffsetForIndex with align=end (round-trip)', () => {
+      // cellCount=100, cellSize=10, containerSize=50, targetIndex=10
+      // align=end: scrollOffset = (10+1)*10 - 50 = 60
+      // last visible pixel = 60 + 50 - 1 = 109, which falls in cell 10 [100..109]
+      const cellSizeAndPositionManager = new CellSizeAndPositionManager({
+        cellCount: 100,
+        cellSizeGetter: () => 10,
+        estimatedCellSize: 10,
+      });
+      const scrollOffset = cellSizeAndPositionManager.getUpdatedOffsetForIndex({
+        align: 'end',
+        containerSize: 50,
+        currentOffset: 0,
+        targetIndex: 10,
+      });
+      const lastVisiblePixel = scrollOffset + 50 - 1;
+      expect(
+        cellSizeAndPositionManager.findNearestCell(lastVisiblePixel),
+      ).toEqual(10);
     });
   });
 

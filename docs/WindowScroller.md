@@ -36,6 +36,19 @@ Recalculates scroll position from the top of page.
 
 This method is automatically triggered when the component mounts as well as when the browser resizes. It should be manually called if the page header (eg any items in the DOM "above" the `WindowScroller`) resizes or changes.
 
+##### getPositionFromTop
+
+Returns the pre-calculated distance (in pixels) between the top of the page and the top of this `WindowScroller` element. Use this with `window.scrollY` to compute a child scroll position:
+
+```javascript
+const relativeScrollTop = Math.max(
+  0,
+  window.scrollY - windowScroller.getPositionFromTop(),
+);
+```
+
+Pass the result to `findNearestRow` or `findNearestCell` on the scrolling child (`List` or `Grid`) to determine which row or cell is at the top of the visible area.
+
 ### Examples
 
 ```javascript

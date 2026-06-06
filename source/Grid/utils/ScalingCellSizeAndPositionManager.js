@@ -143,6 +143,13 @@ export default class ScalingCellSizeAndPositionManager {
     });
   }
 
+  /** See CellSizeAndPositionManager#findNearestCell */
+  findNearestCell(offset: number, containerSize: number = 0): number {
+    return this._cellSizeAndPositionManager.findNearestCell(
+      this._safeOffsetToOffset({containerSize, offset}),
+    );
+  }
+
   resetCell(index: number): void {
     this._cellSizeAndPositionManager.resetCell(index);
   }

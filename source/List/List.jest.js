@@ -71,7 +71,23 @@ describe('List', () => {
     });
   });
 
-  /** Tests scrolling via initial props */
+  describe(':findNearestRow', () => {
+    it('should return row at current scroll position when called with no args', () => {
+      // height=100, rowHeight=10, rowCount=100
+      // scrollToIndex=49 with align=start → scrollTop = 49*10 = 490
+      const instance = render(
+        getMarkup({scrollToIndex: 49, scrollToAlignment: 'start'}),
+      );
+      expect(instance.findNearestRow()).toEqual(49);
+    });
+
+    it('should return row at explicit scrollTop', () => {
+      const instance = render(getMarkup());
+      // scrollTop=490 → row 49 (each row is 10px, so row 49 starts at offset 490)
+      expect(instance.findNearestRow(490)).toEqual(49);
+    });
+  });
+
   describe('scrollToIndex', () => {
     it('should scroll to the top', () => {
       const rendered = findDOMNode(render(getMarkup({scrollToIndex: 0})));

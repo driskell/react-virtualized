@@ -41,6 +41,10 @@ This may be appropriate if the underlying row data has changed but the row sizes
 
 Gets offset for a given row and alignment.
 
+##### findNearestRow (scrollTop: ?number)
+
+Returns the index of the row nearest to the specified vertical scroll offset. Defaults to the current scroll position if no offset is provided. This is the inverse of `getOffsetForRow` — useful for determining which row is visible at a given scroll position.
+
 ##### measureAllRows
 
 Pre-measure all rows in a `List`.

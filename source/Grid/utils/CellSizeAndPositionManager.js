@@ -215,7 +215,7 @@ export default class CellSizeAndPositionManager {
     }
 
     const maxOffset = offset + containerSize;
-    const start = this._findNearestCell(offset);
+    const start = this.findNearestCell(offset);
 
     const datum = this.getSizeAndPositionOfCell(start);
     offset = datum.offset + datum.size;
@@ -288,7 +288,7 @@ export default class CellSizeAndPositionManager {
    * If no exact match is found the next lowest cell index will be returned.
    * This allows partially visible cells (with offsets just before/above the fold) to be visible.
    */
-  _findNearestCell(offset: number): number {
+  findNearestCell(offset: number): number {
     if (isNaN(offset)) {
       throw Error(`Invalid offset ${offset} specified`);
     }

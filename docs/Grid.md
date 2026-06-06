@@ -50,6 +50,10 @@ A windowed grid of elements. `Grid` only renders cells necessary to fill itself 
 
 Gets offsets for a given cell and alignment.
 
+##### findNearestCell ({ scrollLeft: ?number, scrollTop: ?number })
+
+Returns the `{ columnIndex, rowIndex }` of the cell nearest to the specified scroll offsets. Defaults to the current scroll position if no offsets are provided. This is the inverse of `getOffsetForCell` — useful for determining which cell is visible at a given scroll position.
+
 ##### getTotalRowsHeight
 
 Gets estimated total rows' height.

@@ -132,6 +132,20 @@ export default class List extends React.PureComponent<Props> {
     return 0;
   }
 
+  /**
+   * Returns the index of the row nearest to the specified vertical scroll offset.
+   * Defaults to the current scroll position if no offset is provided.
+   * This is the inverse of getOffsetForRow.
+   */
+  findNearestRow(scrollTop?: number) {
+    if (this.Grid) {
+      const top =
+        scrollTop !== undefined ? scrollTop : this.Grid.state.scrollTop;
+      return this.Grid.findNearestCell({scrollTop: top}).rowIndex;
+    }
+    return 0;
+  }
+
   /** CellMeasurer compatibility */
   invalidateCellSizeAfterRender({columnIndex, rowIndex}: CellPosition) {
     if (this.Grid) {

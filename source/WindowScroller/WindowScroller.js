@@ -99,6 +99,16 @@ export default class WindowScroller extends React.PureComponent<Props, State> {
     scrollTop: 0,
   };
 
+  /**
+   * Returns the pre-calculated distance (in pixels) between the top of the page
+   * and the top of this WindowScroller element. Use with window.scrollY to
+   * compute a child scroll position:
+   *   Math.max(0, window.scrollY - windowScroller.getPositionFromTop())
+   */
+  getPositionFromTop(): number {
+    return this._positionFromTop;
+  }
+
   updatePosition(scrollElement: ?Element = this.props.scrollElement) {
     const {onResize} = this.props;
     const {height, width} = this.state;
